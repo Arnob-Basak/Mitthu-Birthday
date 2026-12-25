@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ebd5ff">
+  <meta name="description" content="২৭ ডিসেম্বর • আমাদের আদরের মিঠুর ছয় বছরের জন্মদিন।">
+  <title>Happy 6th Birthday, Mitthu! ♡</title>
+  <link rel="icon" type="image/svg+xml" href="assets/art/icon.svg">
+  <link rel="preload" href="assets/art/party.png" as="image">
+  <link rel="preload" href="assets/art/title.png" as="image">
+  <link rel="preload" href="assets/art/balloons.png" as="image">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="note" viewBox="0 0 24 24">
+      <path d="M9 17.7V5.5L21 3v12.2M9 9.5 21 7"/>
+      <ellipse cx="5.8" cy="18.1" rx="3.2" ry="2.55" fill="currentColor" transform="rotate(-15 5.8 18.1)"/>
+      <ellipse cx="17.8" cy="15.6" rx="3.2" ry="2.55" fill="currentColor" transform="rotate(-15 17.8 15.6)"/>
+    </symbol>
+    <symbol id="gift" viewBox="0 0 24 24">
+      <path d="M4 12v8q0 1 1 1h14q1 0 1-1v-8M12 7.5V21"/>
+      <rect x="2" y="7.5" width="20" height="4.5" rx="1.1"/>
+      <path d="M12 7.5C11 4 9.5 2 7.5 2a2.75 2.75 0 0 0 0 5.5Zm0 0C13 4 14.5 2 16.5 2a2.75 2.75 0 0 1 0 5.5Z"/>
+    </symbol>
+    <symbol id="home" viewBox="0 0 24 24">
+      <path d="m3 10 9-8 9 8v9.5A1.5 1.5 0 0 1 19.5 21H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 19.5Z"/>
+    </symbol>
+    <symbol id="air" viewBox="0 0 24 24"><path d="M3 8h9.5a3 3 0 1 0-2.85-4M2 12h17a3 3 0 1 0-2.85-4M4 16h9a3 3 0 1 1-2.85 4"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/>
+      <path d="m21 16-4.5-4.5a2 2 0 0 0-3 0L4.7 20"/>
+    </symbol>
+    <symbol id="letter" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2.7 6 7.5 6a3 3 0 0 0 3.6 0l7.5-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.8l13 8a1 1 0 0 1 0 1.6l-13 8A1 1 0 0 1 6 20Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 1 14 1 7.8 1 1.5 9 0 12 5.6 15 0 23 1.5 23 7.8 23 14 14 19 12 21Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <audio id="music" src="assets/birthday.mp3" loop preload="auto" autoplay></audio>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="pixie-dust" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <header>
+    <button id="home-button" class="mini" data-go="welcome" aria-label="প্রথম পাতায় ফিরে যাও" hidden>
+      <svg class="icon"><use href="#home"/></svg><span lang="en">Home</span>
+    </button>
+    <button id="music-button" class="mini" aria-label="গান চালাও" aria-pressed="false">
+      <svg class="icon"><use href="#note"/></svg><span id="music-label" lang="en">Play Music</span>
+      <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </header>
+  <main>
+    <section class="scene welcome" id="welcome" aria-labelledby="hero-title">
+      <div class="cover">
+        <h1 id="hero-title" tabindex="-1"><img src="assets/art/title.png" alt="Happy Birthday Mitthu!" fetchpriority="high" draggable="false"></h1>
+        <button class="portrait" data-go="album" aria-label="মিঠুর ছবির অ্যালবাম দেখো" title="মিঠুর ছবির অ্যালবাম">
+          <span class="frame"><span class="photo-cut"><img draggable="false" fetchpriority="high" src="assets/photos/crown.webp" alt="মুকুট আর হলুদ শাড়িতে মিঠু"></span></span>
+          <span class="toy bow" aria-hidden="true"></span>
+          <span class="toy six" aria-hidden="true"></span>
+          <span class="toy star star-big" aria-hidden="true"></span>
+          <span class="toy star star-small" aria-hidden="true"></span>
+          <span class="toy heart heart-top" aria-hidden="true"></span>
+          <svg class="ribbon" viewBox="0 0 436 104" role="img" aria-label="27 December" lang="en">
+            <defs>
+              <linearGradient id="tails" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ff9bd0"/><stop offset=".54" stop-color="#fd509c"/><stop offset="1" stop-color="#e1297e"/>
+              </linearGradient>
+              <linearGradient id="rose" x1="0" y1="0" x2=".05" y2="1">
+                <stop stop-color="#ffc3e6"/><stop offset=".19" stop-color="#ff80ba"/><stop offset=".67" stop-color="#f64a9a"/><stop offset="1" stop-color="#d82673"/>
+              </linearGradient>
+              <path id="date-arc" d="M55 56Q218 80 381 56"/>
+            </defs>
+            <g fill="url(#tails)" stroke-linejoin="round" stroke="#ea468d" stroke-width="1.2">
+              <path d="M70 31Q37 31 4 16L20 54 2 78Q31 91 77 91Z"/>
+              <path d="M366 31Q399 31 432 16L416 54 434 78Q405 91 359 91Z"/>
+            </g>
+            <path fill="#bd1d65" d="M41 66L76 91 79 55M395 66L360 91 357 55"/>
+            <path fill="url(#rose)" stroke="#e94891" stroke-width="1" d="M49 4Q218 29 387 4Q394 3 394 10L397 60Q398 67 390 68Q218 96 46 68Q38 67 39 60L42 10Q42 3 49 4Z"/>
+            <path d="M47 9Q218 35 389 9" fill="none" stroke="#ffd1e1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M47 63Q218 89 389 63" fill="none" stroke="#ffb7d3" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+            <text text-anchor="middle"><textPath href="#date-arc" startOffset="50%">27 December</textPath></text>
+            <g color="#ffea8a"><use href="#heart" x="76" y="34" width="19" height="19"/><use href="#heart" x="341" y="34" width="19" height="19"/></g>
+          </svg>
+        </button>
+        <div class="greeting">
+          <p>Our little princess turns 6 today!</p>
+          <button class="primary surprise" data-go="cake" lang="en"><svg class="icon"><use href="#gift"/></svg>Open Surprise</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="cake" aria-labelledby="cake-title" hidden>
+      <div class="cake-page">
+        <div aria-live="polite">
+          <h2 tabindex="-1" id="cake-title">মনে মনে একটা ইচ্ছে করো!</h2>
+          <p id="cake-hint">এবার মোমবাতিগুলো ছুঁয়ে ছুঁয়ে নেভাও।</p>
+        </div>
+        <div class="dessert">
+          <img src="assets/art/cake.png" alt="রংধনু আর স্ট্রবেরি দিয়ে সাজানো জন্মদিনের কেক" draggable="false">
+          <div id="candles" role="group" aria-label="ছয়টি মোমবাতি"></div>
+          <span class="toy star cake-star" aria-hidden="true"></span><span class="toy heart cake-heart" aria-hidden="true"></span>
+        </div>
+        <div class="cake-actions">
+          <button class="primary" id="blow"><svg class="icon"><use href="#air"/></svg>এক ফুঁয়ে সব নেভাও</button>
+          <button class="primary" id="see-photos" data-go="album" hidden><svg class="icon"><use href="#photo"/></svg>ছবির গল্প দেখো</button>
+          <button id="relight" class="subtle" hidden><svg class="icon"><use href="#again"/></svg>আবার জ্বালাও</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="album" aria-labelledby="album-title" hidden>
+      <div class="album-page">
+        <h2 tabindex="-1" id="album-title">মিঠুর ছবির গল্প</h2>
+        <div class="slides">
+          <button class="round previous" data-step="-1" aria-label="আগের ছবি"><svg class="icon"><use href="#prev"/></svg></button>
+          <div class="stack">
+            <span class="print side left"><img id="before" alt=""></span>
+            <span class="print side right"><img id="after" alt=""></span>
+            <button class="print center" id="enlarge" aria-label="পুরো ছবিটা দেখো" aria-haspopup="dialog">
+              <span class="snap"><img id="current" alt="" draggable="false"><span class="zoom"><svg class="icon"><use href="#expand"/></svg></span></span>
+              <span id="caption"></span>
+            </button>
+            <span class="toy heart album-heart" aria-hidden="true"></span>
+          </div>
+          <button class="round following" data-step="1" aria-label="পরের ছবি"><svg class="icon"><use href="#next"/></svg></button>
+        </div>
+        <div class="timeline">
+          <button class="playback round" id="slideshow" aria-label="স্লাইডশো থামাও"><svg class="icon"><use href="#pause"/></svg></button>
+          <div id="dots" role="group" aria-label="ছবি বেছে নাও"></div>
+          <span class="counter" id="counter"></span>
+        </div>
+        <button class="primary" data-go="wish"><svg class="icon"><use href="#letter"/></svg>তোমার জন্য চিঠি</button>
+      </div>
+    </section>
+
+    <section class="scene" id="wish" aria-labelledby="wish-title" hidden>
+      <div class="wish-page">
+        <article class="paper">
+          <div class="letter-photo">
+            <span class="tape"></span>
+            <img src="assets/photos/sunglasses.webp" alt="সানগ্লাস পরে মিঠুর সঙ্গে তোলা সেলফি">
+            <span class="toy heart" aria-hidden="true"></span>
+          </div>
+          <div class="message">
+            <h2 tabindex="-1" id="wish-title">আমার আদরের মিঠু,</h2>
+            <p>লাল কাপড়ে মোড়ানো সেই পুঁচকে মেয়েটা কবে এত বড় হয়ে গেল! আজ তোমার কেকের ওপর গুনে গুনে ছয়টা মোমবাতি।</p>
+            <p>ছয়টা বছর চোখের পলকে কেটে গেল। তোমার কথা, প্রশ্ন আর আবদারগুলো দিয়েই আমাদের দিনগুলো রঙিন হয়ে থাকে।</p>
+            <p>তুমি যত বড়ই হও, এই মিষ্টি হাসিটা আর দুষ্টুমিগুলো সঙ্গে রেখো। তোমার যত গল্প, সব শুনব আমি। অনেক ভালোবাসি তোমাকে!</p>
+            <p class="signature">শুভ জন্মদিন, মিঠু! <svg class="icon"><use href="#heart"/></svg></p>
+          </div>
+        </article>
+        <div class="letter-actions">
+          <button class="mini" data-go="album"><svg class="icon"><use href="#photo"/></svg>ছবির অ্যালবাম</button>
+          <button class="primary" id="celebrate"><svg class="icon"><use href="#heart"/></svg>আদর নাও</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="full-photo" aria-label="পুরো ছবি">
+    <div class="viewer">
+      <button class="round dismiss" id="dismiss" aria-label="বন্ধ করো"><svg class="icon"><use href="#close"/></svg></button>
+      <button class="round previous" data-step="-1" aria-label="আগের ছবি"><svg class="icon"><use href="#prev"/></svg></button>
+      <figure><img id="large" alt="" draggable="false"><figcaption></figcaption></figure>
+      <button class="round following" data-step="1" aria-label="পরের ছবি"><svg class="icon"><use href="#next"/></svg></button>
+    </div>
+  </dialog>
+  <div id="love" role="status" hidden>তোমার জন্য অনেকগুলো আদর!</div>
+</body>
+</html>
